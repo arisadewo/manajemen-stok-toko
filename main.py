@@ -4,7 +4,6 @@ import datetime
 import random
 import string
 
-
 with open ("data.json", "r") as file:
     produk = json.load(file)
 with open ("riwayat.json", "r") as file:
@@ -29,10 +28,10 @@ def hitung_transaksi(harga_beli, harga_jual, jumlah):
      
 def semua_produk():
                                 
-           print(f"{"SEMUA PRODUK":^60}")
+           print(f"{'SEMUA PRODUK':^60}")
            for key, value in produk.items():
                     
-                print(f"\nnama produk\t\t\t: {key} \nmodal\t\t\t\t: Rp.{value["harga_beli"]:,} /pcs\nharga jual\t\t\t: Rp.{value["harga_jual"]:,} /pcs \nstok\t\t\t\t: {value["stok"]}\nperubahan terakhir\t\t: {value["tanggal"]}")
+                print(f"\nnama produk\t\t\t: {key} \nmodal\t\t\t\t: Rp.{value["harga_beli"]:,} /pcs\nharga jual\t\t\t: Rp.{value["harga_jual"]:,} /pcs \nstok\t\t\t\t: {value["stok"]} pcs\nperubahan terakhir\t\t: {value["tanggal"]}")
 
                 total_nilai_sebelum_penjualan = value["harga_beli"] * value["stok"]
                 total_nilai_setelah_penjualan = value["harga_jual"] * value["stok"]
@@ -47,12 +46,15 @@ def semua_produk():
 
 def tambah_produk():
 
-            print(f"{"TAMBAH PRODUK":^60}")
+            print(f"{'TAMBAH PRODUK':^60}")
             while True:
            
                tambah_barang = input("tambah produk\t: ").strip().lower()
                if tambah_barang == "":
                    print("nama produk tidak boleh kosong")
+               elif tambah_barang [0].isdigit():
+                   print("nama depan produk harus berupa huruf")
+                        
                else:
                    print("nama produk valid")
                    break
@@ -94,11 +96,11 @@ def tambah_produk():
 
 def ubah_harga():
 
-            print(f"{"UBAH HARGA":^60}")
+            print(f"{'UBAH HARGA':^60}")
             for key,value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nmodal\t\t\t: Rp.{value["harga_beli"]:,}\nharga jual\t\t: Rp.{value["harga_jual"]:,}\nperubahan terakhir\t: {value["tanggal"]}")
 
-            perubahan_harga = input("\npilih produk\t\t: ").lower()
+            perubahan_harga = input("\npilih produk\t\t: ").lower().strip()
             if perubahan_harga in produk:
 
               while True:
@@ -115,7 +117,7 @@ def ubah_harga():
                 elif update_harga_jual <= 0:
                     print("update harga jual harus lebih dari 0")
                 elif update_harga_jual <= update_harga_beli:
-                     print("harga jual harus lebih tinggi dari modal")
+                    print("harga jual harus lebih tinggi dari modal")
                 else:
                     produk [perubahan_harga] ["harga_beli"] = update_harga_beli
                     produk [perubahan_harga] ["harga_jual"] = update_harga_jual
@@ -134,12 +136,12 @@ def ubah_harga():
 
 def tambah_stok():
 
-            print(f"{"TAMBAH STOK":^60}")
+            print(f"{'TAMBAH STOK':^60}")
 
             for key, value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}\nperubahan terakhir\t: {value["tanggal"]}")
 
-            barang = input("\npilih produk\t\t: ").lower()
+            barang = input("\npilih produk\t\t: ").lower().strip()
             if barang in produk:
 
               while True:
@@ -168,12 +170,12 @@ def tambah_stok():
 
 def kurangi_stok():
 
-            print(f"{"KURANGI STOK":^60}")
+            print(f"{'KURANGI STOK':^60}")
 
             for key, value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}\nperubahan terakhir\t: {value["tanggal"]}")
 
-            barang = input("\npilih produk\t\t: ").lower()
+            barang = input("\npilih produk\t\t: ").lower().strip()
             if barang in produk:
 
               while True:
@@ -191,7 +193,7 @@ def kurangi_stok():
                 else:
                     produk [barang] ["stok"] -= pengurangan_stok
                     produk [barang] ["tanggal"] = datetime.date.today().isoformat()
-                    print(f"{"-- KURANGI STOK BERHASIL --":^}")
+                    print(f"{"-- KURANGI STOK BERHASIL --":^60}")
                     print(f"\nstok {barang} menjadi\t\t: {produk [barang]["stok"]}")
                     print(f"tanggal dikurangi\t: {datetime.date.today()}")
                     simpan_data(produk, "data.json")
@@ -205,9 +207,9 @@ def kurangi_stok():
 
 def cari_produk():
 
-            print(f"{"CARI PRODUK":^60}")
+            print(f"{'CARI PRODUK':^60}")
 
-            pencarian_produk = input("cari produk\t\t: ").lower()
+            pencarian_produk = input("cari produk\t\t: ").lower().strip()
             if pencarian_produk in produk:
                 data = produk[pencarian_produk]
                 estimasi_keuntungan = data["harga_jual"] - data["harga_beli"]
@@ -219,12 +221,12 @@ def cari_produk():
 
 def hapus_produk():
 
-            print(f"{"HAPUS PRODUK":^60}")
+            print(f"{'HAPUS PRODUK':^60}")
 
             for key, value in produk.items():
                  print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}")
         
-            penghapusan_produk = input("\nhapus produk\t: ").lower()
+            penghapusan_produk = input("\nhapus produk\t: ").lower().strip()
             if penghapusan_produk in produk:            
                 del produk[penghapusan_produk]
                 print(f"{penghapusan_produk} berhasil dihapus")
@@ -235,12 +237,12 @@ def hapus_produk():
 
 def penjualan():
 
-            print(f"{"PENJUALAN":^60}")
+            print(f"{'PENJUALAN':^60}")
 
             for key, value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}\nmodal\t\t\t: Rp.{value["harga_beli"]:,}/pcs\nharga jual\t\t: Rp.{value["harga_jual"]:,} /pcs")
 
-            barang = input("\npilih produk\t\t: ").lower()
+            barang = input("\npilih produk\t\t: ").lower().strip()
             if barang in produk:
 
               while True:
@@ -276,12 +278,8 @@ def penjualan():
                         "tanggal_terjual": tanggal_terjual
                       }})
 
-                    if produk [barang] ["stok"] <1:
-                        print(f"\nstok {barang} habis!")
-                        del produk [barang]
-                    simpan_data(produk, "data.json")
-
                     simpan_data(riwayat, "riwayat.json")
+                    simpan_data(produk, "data.json")
                     break
         
             else:
@@ -291,7 +289,7 @@ def penjualan():
 
 def riwayat_penjualan():
 
-            print(f"{"RIWAYAT PENJUALAN":^60}")                  
+            print(f"{'RIWAYAT PENJUALAN':^60}")                  
             for id_transaksi, value in riwayat.items():
                  print(f"\nid transaksi\t\t: {id_transaksi}\nproduk\t\t\t: {value["barang"]}\njumlah\t\t\t: {value["jumlah"]} pcs\ntotal harga\t\t: Rp.{value["total_harga_jual"]:,}\nkeuntungan\t\t: Rp.{value["keuntungan"]:,}\ntanggal terjual\t\t: {value["tanggal_terjual"]}")
 
@@ -306,13 +304,13 @@ def statistik():
             keuntungan = sum(value["keuntungan"] for value in riwayat.values())
             total_penjualan = sum(value["total_harga_jual"] for value in riwayat.values())
 
-            print(f"{"STATISTIK TOKO":^60}")
+            print(f"{'STATISTIK TOKO':^60}")
             print(f"\njumlah jenis produk\t\t: {jumlah_jenis_produk} jenis")
             print(f"Total unit produk\t\t: {total_unit_produk} unit")
             print(f"Total modal\t\t\t: Rp.{total_modal:,}")
             print(f"Estimasi total penjualan\t: Rp.{total_harga_jual:,}")
 
-            print(f"{"STATISTIK PENJUALAN":^60}")
+            print(f"{'STATISTIK PENJUALAN':^60}")
             print(f"\ntotal penjualan\t\t\t: Rp.{total_penjualan:,}")
             print(f"Total keuntungan\t\t: Rp.{keuntungan:,}")
 
@@ -374,9 +372,9 @@ while True:
     elif menu == "10":
         statistik()
     elif menu == "11":
-        print(f"{"TERIMA KASIH":^60}")
+        print(f"{'TERIMA KASIH':^60}")
         break
     else:
-        print(f"{"MENU TIDAK VALID":^60}")
+        print(f"{'MENU TIDAK VALID':^60}")
 
     
