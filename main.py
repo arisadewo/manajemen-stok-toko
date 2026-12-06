@@ -37,61 +37,77 @@ def semua_produk():
                 total_nilai_setelah_penjualan = value["harga_jual"] * value["stok"]
                 keuntungan_per_pcs = value ["harga_jual"] - value ["harga_beli"]
                 estimasi_keuntungan = total_nilai_setelah_penjualan - total_nilai_sebelum_penjualan
-                print(f"total modal\t\t\t: Rp.{total_nilai_sebelum_penjualan:,} ({value["stok"]}) pcs ")
-                print(f"total harga jual\t\t: Rp.{total_nilai_setelah_penjualan:,} ({value["stok"]}) pcs")
+                print(f"total modal\t\t\t: Rp.{total_nilai_sebelum_penjualan:,} ({value["stok"]} pcs) ")
+                print(f"total harga jual\t\t: Rp.{total_nilai_setelah_penjualan:,} ({value["stok"]} pcs)")
                 print(f"keuntungan \t\t\t: Rp.{keuntungan_per_pcs:,} /pcs")            
                 print(f"estimasi keuntungan\t\t: Rp.{estimasi_keuntungan:,} ({value["stok"]} pcs)")
-
-    
 
 def tambah_produk():
 
             print(f"{'TAMBAH PRODUK':^60}")
-            while True:
-           
-               tambah_barang = input("tambah produk\t: ").strip().lower()
-               if tambah_barang == "":
-                   print("nama produk tidak boleh kosong")
-               elif tambah_barang [0].isdigit():
-                   print("nama depan produk harus berupa huruf")
-                        
-               else:
-                   print("nama produk valid")
-                   break
-               
-            if tambah_barang not in produk:
-              
-              while True:
 
-                try:
-                    harga_beli = int(input("\nmodal\t\t: Rp."))
-                    harga_jual = int(input("harga jual\t: Rp."))
-                    stok = int(input("stok\t\t: "))
-                except ValueError:
-                    print("harga dan stok harus berupa angka")
-                    continue
+            while True:
+                                  
+                lanjut_atau_batal = input("Lanjut/Batal: ").lower()
+                if lanjut_atau_batal == "lanjut":
+                                            
+                    tambah_barang = input("tambah produk\t: ").strip().lower()
+                    if tambah_barang == "":
+                       print("nama produk tidak boleh kosong")
+                       continue
+                   
+                    elif tambah_barang [0].isdigit():
+                       print("nama depan produk harus berupa huruf")
+                       continue
+                   
+                    elif tambah_barang not in produk:
+              
+                       try:
+                           harga_beli = int(input("\nmodal\t\t: Rp."))
+                           harga_jual = int(input("harga jual\t: Rp."))
+                           stok = int(input("stok\t\t: "))
+                       except ValueError:
+                           print("harga dan stok harus berupa angka")
+                           continue
+
                     
-                if harga_beli <= 0 :
-                    print("modal harus lebih dari 0")
-                elif harga_jual <= 0:
-                    print("harga jual harus lebih dari 0")
-                elif harga_jual <= harga_beli:
-                     print("harga jual harus lebih tinggi dari modal")
-                elif stok <= 0 :
-                    print("stok harus lebih dari 0")
+                       if harga_beli <= 0 :
+                           print("modal harus lebih dari 0")
+                       elif harga_jual <= 0:
+                           print("harga jual harus lebih dari 0")
+                       elif harga_jual <= harga_beli:
+                           print("harga jual harus lebih tinggi dari modal")
+                       elif stok <= 0 :
+                           print("stok harus lebih dari 0")
                        
-                else:  
-                    produk.update({tambah_barang: {
-                        "harga_beli": harga_beli,
-                        "harga_jual": harga_jual,
-                        "stok": stok,
-                        "tanggal": datetime.date.today().isoformat()                                                                     
-                }})
-                    print(f"{tambah_barang} berhasil di tambah")
-                    simpan_data(produk, "data.json")
-                    break
-            else:
-                print(f"{tambah_barang} sudah ada, tambahkan produk lain")
+                       else:
+                           
+                           konfirmasi = input("Konfirmasi/batal: ").lower()
+                           if konfirmasi == "konfirmasi":
+                                
+                                  
+                                produk.update({tambah_barang: {
+                                    "harga_beli": harga_beli,
+                                    "harga_jual": harga_jual,
+                                    "stok": stok,
+                                    "tanggal": datetime.date.today().isoformat()                                                                     
+                                }})
+                    
+                                print(f"{tambah_barang} berhasil di tambah")
+                                simpan_data(produk, "data.json")
+                                break
+                           
+                           elif konfirmasi == "batal":
+                                print(f"{'Tambah Produk Dibatalkan':^60}")
+                                break
+                        
+                    else:
+                       print(f"{tambah_barang} sudah ada, tambahkan produk lain")
+                       continue
+
+                elif lanjut_atau_batal == "batal":
+                     print(f"{'Tambah produk dibatalkan':^60}")
+                     break
 
 
 def ubah_harga():
@@ -100,38 +116,52 @@ def ubah_harga():
             for key,value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nmodal\t\t\t: Rp.{value["harga_beli"]:,}\nharga jual\t\t: Rp.{value["harga_jual"]:,}\nperubahan terakhir\t: {value["tanggal"]}")
 
-            perubahan_harga = input("\npilih produk\t\t: ").lower().strip()
-            if perubahan_harga in produk:
+            while True:
+                lanjut_atau_batal = input("\nlanjut/batal\t\t: ").lower()
+                if lanjut_atau_batal == "lanjut":
+                                           
+                    perubahan_harga = input("\npilih produk\t\t: ").lower().strip()
+                    if perubahan_harga in produk:
+                            
+                            try:
+                               update_harga_beli = int(input("\nupdate modal\t\t: Rp."))
+                               update_harga_jual = int(input("update harga jual\t: Rp."))
+                            except ValueError:
+                               print("harga harus berupa angka")
+                               continue
 
-              while True:
+                            if update_harga_beli <= 0:
+                               print("update modal harus lebih dari 0")
+                            elif update_harga_jual <= 0:
+                               print("update harga jual harus lebih dari 0")
+                            elif update_harga_jual <= update_harga_beli:
+                               print("harga jual harus lebih tinggi dari modal")
+                            else:
+                                konfirmasi = input("\nkonfirmasi/batal\t: ").lower()
+                                if konfirmasi == "konfirmasi":
+                                      
+                                    produk [perubahan_harga] ["harga_beli"] = update_harga_beli
+                                    produk [perubahan_harga] ["harga_jual"] = update_harga_jual
+                                    produk [perubahan_harga] ["tanggal"]    = datetime.date.today().isoformat()
+                                    print(f"{'Update harga berhasil':^60}")
+                                    print(f"\nmodal {perubahan_harga} menjadi\t: Rp.{produk [perubahan_harga]["harga_beli"]:,}")
+                                    print(f"harga jual {perubahan_harga} menjadi\t: Rp.{produk [perubahan_harga]["harga_jual"]:,}")
+                                    print(f"tanggal diubah\t\t: {datetime.date.today()}")
 
-                try:
-                   update_harga_beli = int(input("\nupdate modal\t\t: Rp."))
-                   update_harga_jual = int(input("update harga jual\t: Rp."))
-                except ValueError:
-                    print("harga harus berupa angka")
-                    continue
+                                    simpan_data(produk, "data.json")
+                                    break
+                                elif konfirmasi == "batal":
+                                    print(f"{'perubahan harga dibatalkan':^60}")
+                                    break
 
-                if update_harga_beli <= 0:
-                    print("update modal harus lebih dari 0")
-                elif update_harga_jual <= 0:
-                    print("update harga jual harus lebih dari 0")
-                elif update_harga_jual <= update_harga_beli:
-                    print("harga jual harus lebih tinggi dari modal")
-                else:
-                    produk [perubahan_harga] ["harga_beli"] = update_harga_beli
-                    produk [perubahan_harga] ["harga_jual"] = update_harga_jual
-                    produk [perubahan_harga] ["tanggal"]    = datetime.date.today().isoformat()
-                    print("update harga berhasil".center(30,"="))
-                    print(f"\nmodal {perubahan_harga} menjadi\t: Rp.{produk [perubahan_harga]["harga_beli"]:,}")
-                    print(f"harga jual {perubahan_harga} menjadi\t: Rp.{produk [perubahan_harga]["harga_jual"]:,}")
-                    print(f"tanggal diubah\t\t: {datetime.date.today()}")
+                    else:                      
+                        print(f"{perubahan_harga} tidak ditemukan")
+                        continue
 
-                    simpan_data(produk, "data.json")
-                    break
-
-            else:
-                print(f"{perubahan_harga} tidak ditemukan")
+                elif lanjut_atau_batal == "batal":
+                     print(f"{'perubahan harga dibatalkan':^60}")
+                     break
+                
 
 
 def tambah_stok():
