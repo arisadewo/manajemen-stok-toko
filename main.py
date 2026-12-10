@@ -6,6 +6,7 @@ import string
 
 with open ("data.json", "r") as file:
     produk = json.load(file)
+
 with open ("riwayat.json", "r") as file:
     riwayat = json.load(file)
 
@@ -24,15 +25,11 @@ def hitung_transaksi(harga_beli, harga_jual, jumlah):
      total_jual = harga_jual * jumlah
      keuntungan = total_jual - total_beli
      return total_beli, total_jual, keuntungan
-
-     
-def semua_produk():
-                                
+    
+def semua_produk():                              
            print(f"{'SEMUA PRODUK':^60}")
-           for key, value in produk.items():
-                    
+           for key, value in produk.items():                  
                 print(f"\nnama produk\t\t\t: {key} \nmodal\t\t\t\t: Rp.{value["harga_beli"]:,} /pcs\nharga jual\t\t\t: Rp.{value["harga_jual"]:,} /pcs \nstok\t\t\t\t: {value["stok"]} pcs\nperubahan terakhir\t\t: {value["tanggal"]}")
-
                 total_nilai_sebelum_penjualan = value["harga_beli"] * value["stok"]
                 total_nilai_setelah_penjualan = value["harga_jual"] * value["stok"]
                 keuntungan_per_pcs = value ["harga_jual"] - value ["harga_beli"]
@@ -43,34 +40,28 @@ def semua_produk():
                 print(f"estimasi keuntungan\t\t: Rp.{estimasi_keuntungan:,} ({value["stok"]} pcs)")
 
 def tambah_produk():
-
             print(f"{'TAMBAH PRODUK':^60}")
 
             while True:
-                                  
-                lanjut_atau_batal = input("Lanjut/Batal: ").lower()
-                if lanjut_atau_batal == "lanjut":
-                                            
-                    tambah_barang = input("tambah produk\t: ").strip().lower()
+
+                lanjut_atau_batal = input("\nLanjut/Batal\t: ").lower()
+                if lanjut_atau_batal == "lanjut": 
+
+                    tambah_barang = input("nama produk\t: ").strip().lower()
                     if tambah_barang == "":
                        print("nama produk tidak boleh kosong")
-                       continue
-                   
-                    elif tambah_barang [0].isdigit():
+                       continue                  
+                    elif tambah_barang[0].isdigit():
                        print("nama depan produk harus berupa huruf")
-                       continue
-                   
-                    elif tambah_barang not in produk:
-              
+                       continue                   
+                    elif tambah_barang not in produk:             
                        try:
                            harga_beli = int(input("\nmodal\t\t: Rp."))
                            harga_jual = int(input("harga jual\t: Rp."))
                            stok = int(input("stok\t\t: "))
                        except ValueError:
                            print("harga dan stok harus berupa angka")
-                           continue
-
-                    
+                           continue                   
                        if harga_beli <= 0 :
                            print("modal harus lebih dari 0")
                        elif harga_jual <= 0:
@@ -78,33 +69,25 @@ def tambah_produk():
                        elif harga_jual <= harga_beli:
                            print("harga jual harus lebih tinggi dari modal")
                        elif stok <= 0 :
-                           print("stok harus lebih dari 0")
-                       
-                       else:
-                           
+                           print("stok harus lebih dari 0")                      
+                       else:                          
                            konfirmasi = input("Konfirmasi/batal: ").lower()
-                           if konfirmasi == "konfirmasi":
-                                
-                                  
+                           if konfirmasi == "konfirmasi":                                
                                 produk.update({tambah_barang: {
                                     "harga_beli": harga_beli,
                                     "harga_jual": harga_jual,
                                     "stok": stok,
                                     "tanggal": datetime.date.today().isoformat()                                                                     
-                                }})
-                    
+                                }})                   
                                 print(f"{tambah_barang} berhasil di tambah")
                                 simpan_data(produk, "data.json")
-                                break
-                           
+                                break                          
                            elif konfirmasi == "batal":
                                 print(f"{'Tambah Produk Dibatalkan':^60}")
-                                break
-                        
+                                break                       
                     else:
                        print(f"{tambah_barang} sudah ada, tambahkan produk lain")
                        continue
-
                 elif lanjut_atau_batal == "batal":
                      print(f"{'Tambah produk dibatalkan':^60}")
                      break
@@ -140,9 +123,9 @@ def ubah_harga():
                                 konfirmasi = input("\nkonfirmasi/batal\t: ").lower()
                                 if konfirmasi == "konfirmasi":
                                       
-                                    produk [perubahan_harga] ["harga_beli"] = update_harga_beli
-                                    produk [perubahan_harga] ["harga_jual"] = update_harga_jual
-                                    produk [perubahan_harga] ["tanggal"]    = datetime.date.today().isoformat()
+                                    produk[perubahan_harga]["harga_beli"] = update_harga_beli
+                                    produk[perubahan_harga]["harga_jual"] = update_harga_jual
+                                    produk[perubahan_harga]["tanggal"]    = datetime.date.today().isoformat()
                                     print(f"{'Update harga berhasil':^60}")
                                     print(f"\nmodal {perubahan_harga} menjadi\t: Rp.{produk [perubahan_harga]["harga_beli"]:,}")
                                     print(f"harga jual {perubahan_harga} menjadi\t: Rp.{produk [perubahan_harga]["harga_jual"]:,}")
@@ -171,31 +154,48 @@ def tambah_stok():
             for key, value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}\nperubahan terakhir\t: {value["tanggal"]}")
 
-            barang = input("\npilih produk\t\t: ").lower().strip()
-            if barang in produk:
+            while True:
 
-              while True:
-                
-                try:
-                   penambahan_stok = int(input("tambah stok\t\t: "))
-                except ValueError:
-                   print("stok harus berupa angka")
-                   continue
+                lanjut_atau_batal = input("\nlanjut/batal\t\t: ").lower()
+                if lanjut_atau_batal == "lanjut":
+                     
+                    barang = input("\npilih produk\t\t: ").lower().strip()
+                    if barang in produk:
+                         
+                                         
+                        try:
+                           penambahan_stok = int(input("tambah stok\t\t: "))
+                        except ValueError:
+                           print("stok harus berupa angka")
+                           continue
 
-                if penambahan_stok <=0:
-                    print("harus lebih dari 0")
-                else:
-                    produk [barang] ["stok"] += penambahan_stok
-                    produk [barang] ["tanggal"] = datetime.date.today().isoformat()
-                    print(f"{"-- TAMBAH STOK BERHASIL --":^60}")
-                    print(f"\nstok {barang} menjadi\t: {produk[barang]["stok"]}")
-                    print(f"tanggal ditambah\t\t: {datetime.date.today()}")
-                    simpan_data(produk, "data.json")
-                    break
+                        if penambahan_stok <=0:
+                           print("harus lebih dari 0")
+                        
+                        else:
+                            konfirmasi = input("Konfirmasi/batal\t: ").lower()
+                            if konfirmasi == "konfirmasi":
+                                                               
+                                produk[barang]["stok"] += penambahan_stok
+                                produk[barang]["tanggal"] = datetime.date.today().isoformat()
+                                print(f"{"Tambah stok berhasil":^60}")
+                                print(f"\nstok {barang} menjadi\t: {produk[barang]["stok"]}")
+                                print(f"tanggal ditambah\t\t: {datetime.date.today()}")
+                                simpan_data(produk, "data.json")
+                                break
 
-            else:
-                print(f"{barang} tidak ditemukan")
+                            elif konfirmasi == "batal":
+                                print(f"{'Tambah stok dibatalkan':^60}")
+                                break
+                           
+                    else:
+                        print(f"{barang} tidak ditemukan")
+                        continue
 
+                elif lanjut_atau_batal == "batal":
+                     print(f"{'Tambah stok dibatalkan':^60}")
+                     break
+               
 
 
 def kurangi_stok():
@@ -205,32 +205,47 @@ def kurangi_stok():
             for key, value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}\nperubahan terakhir\t: {value["tanggal"]}")
 
-            barang = input("\npilih produk\t\t: ").lower().strip()
-            if barang in produk:
+            while True:
+                lanjut_atau_batal = input("\nLanjut/Batal\t\t: ").lower()
+                if lanjut_atau_batal == "lanjut":                  
 
-              while True:
+                    barang = input("\npilih produk\t\t: ").lower().strip()
+                    if barang in produk:
+        
+                        try:                       
+                           pengurangan_stok = int(input("kurangi stok\t\t: "))
+                        except ValueError:
+                           print("stok harus berupa angka")
+                           continue
 
-                try:
-                   pengurangan_stok = int(input("kurangi stok\t\t: "))
-                except ValueError:
-                    print("stok harus berupa angka")
-                    continue
+                        if pengurangan_stok <=0:
+                           print("harus lebih dari 0")
+                        elif pengurangan_stok > produk [barang] ["stok"]:
+                           print(f"stok {barang} tidak mencukupi!")
+                        else:                                                                                     
+                            konfirmasi = input("Konfirmasi/batal\t: ").lower()
+                            if konfirmasi == "konfirmasi":
+                                
+                                produk[barang]["stok"] -= pengurangan_stok
+                                produk[barang]["tanggal"] = datetime.date.today().isoformat()
+                                print(f"{"Kurangi stok berhasil":^60}")
+                                print(f"\nstok {barang} menjadi\t\t: {produk [barang]["stok"]}")
+                                print(f"tanggal dikurangi\t: {datetime.date.today()}")
+                                simpan_data(produk, "data.json")
+                                break  
+                                    
+                            elif konfirmasi == "batal":
+                                print(f"{'Kurangi stok dibatalkan':^60}")
+                                break
+                                    
+                           
+                    else:
+                      print(f"{barang} tidak ditemukan")
+                      continue
 
-                if pengurangan_stok <=0:
-                    print("harus lebih dari 0")
-                elif pengurangan_stok > produk [barang] ["stok"]:
-                    print(f"stok {barang} tidak mencukupi!")
-                else:
-                    produk [barang] ["stok"] -= pengurangan_stok
-                    produk [barang] ["tanggal"] = datetime.date.today().isoformat()
-                    print(f"{"-- KURANGI STOK BERHASIL --":^60}")
-                    print(f"\nstok {barang} menjadi\t\t: {produk [barang]["stok"]}")
-                    print(f"tanggal dikurangi\t: {datetime.date.today()}")
-                    simpan_data(produk, "data.json")
-                    break
-
-            else:
-                print(f"{barang} tidak ditemukan")
+                elif lanjut_atau_batal == "batal":
+                     print(f"{'Kurangi stok dibatalkan':^60}")
+                     break
 
 
     
@@ -255,15 +270,32 @@ def hapus_produk():
 
             for key, value in produk.items():
                  print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}")
-        
-            penghapusan_produk = input("\nhapus produk\t: ").lower().strip()
-            if penghapusan_produk in produk:            
-                del produk[penghapusan_produk]
-                print(f"{penghapusan_produk} berhasil dihapus")
-                simpan_data(produk, "data.json")           
-            else:
-                print(f"{penghapusan_produk} tidak ditemukan")
 
+            while True:
+                lanjut_atau_batal = input("\nLanjut/batal\t: ").lower()
+                if lanjut_atau_batal == "lanjut":
+                            
+                        penghapusan_produk = input("\npilih produk\t: ").lower().strip()
+                        if penghapusan_produk in produk:
+
+                            konfirmasi = input("Konfirmasi/Batal\t: ").lower()  
+                            if konfirmasi == "konfirmasi":
+                                           
+                                del produk[penghapusan_produk]
+                                print(f"{'Hapus produk berhasil':^60}")
+                                simpan_data(produk, "data.json")
+                                break
+
+                            elif konfirmasi == "batal":
+                                print(f"{'Hapus produk dibatalkan':^60}")
+                                break
+                        else:
+                            print(f"{penghapusan_produk} tidak ditemukan")
+                            continue
+
+                elif lanjut_atau_batal == "batal":
+                    print(f"{'Hapus produk dibatalkan':^60}")
+                    break
 
 def penjualan():
 
@@ -272,48 +304,62 @@ def penjualan():
             for key, value in produk.items():
                 print(f"\nproduk\t\t\t: {key}\nstok\t\t\t: {value["stok"]}\nmodal\t\t\t: Rp.{value["harga_beli"]:,}/pcs\nharga jual\t\t: Rp.{value["harga_jual"]:,} /pcs")
 
-            barang = input("\npilih produk\t\t: ").lower().strip()
-            if barang in produk:
+            while True:
+                lanjut_atau_batal = input("\nLanjut/Batal\t\t: ").lower()
+                if lanjut_atau_batal == "lanjut":
+                     
+                        barang = input("\npilih produk\t\t: ").lower().strip()
+                        if barang in produk:
+                             
 
-              while True:
+                            try:            
+                                pcs = int(input("input pcs\t\t: "))
+                            except ValueError:
+                                print("pcs harus berupa angka")
+                                continue
 
-                try:            
-                   pcs = int(input("input pcs\t\t: "))
-                except ValueError:
-                    print("pcs harus berupa angka")
-                    continue
+                            if pcs <=0:
+                                print("pcs harus lebih dari 0")            
+                            elif pcs > produk[barang]["stok"]:
+                                print(f"stok {barang} tidak cukup!")
+                            else:
+                                
+                                konfirmasi = input("Konfirmasi/batal\t: ")
+                                if konfirmasi == "konfirmasi":
+                                     
+                                        produk[barang]["stok"] -= pcs
+                                        produk[barang]["tanggal"] = datetime.date.today().isoformat()
+                                        total_harga_beli, total_harga_jual, keuntungan = hitung_transaksi(produk[barang] ["harga_beli"], produk [barang] ["harga_jual"], pcs)
+                                        tanggal_terjual = datetime.date.today().isoformat()
+                                        print(f"{"PENJUALAN BERHASIL":^60}")
+                                        print(f"\n{barang} terjual\t\t: {pcs} pcs\ntotal modal\t\t: Rp.{total_harga_beli:,} /{pcs} pcs\ntotal harga jual\t: Rp.{total_harga_jual:,} /{pcs} pcs\nkeuntungan\t\t: Rp.{keuntungan:,} /{pcs} pcs\ntanggal terjual\t\t: {tanggal_terjual}")
+                       
+                                        id_transaksi = buat_id(riwayat)
+                                        keuntungan_per_pcs = produk[barang]["harga_jual"] - produk[barang]["harga_beli"]          
+                                        riwayat.update({id_transaksi:{                                    
+                                            "barang": barang,
+                                            "jumlah": pcs,
+                                            "total_harga_jual": total_harga_jual,
+                                            "keuntungan": keuntungan,
+                                            "keuntungan_per_pcs": keuntungan_per_pcs,
+                                            "tanggal_terjual": tanggal_terjual
+                                          }})
 
-                if pcs <=0:
-                    print("pcs harus lebih dari 0")            
-                elif pcs > produk [barang] ["stok"]:
-                    print(f"stok {barang} tidak cukup!")
-                else:
-                    produk [barang] ["stok"] -= pcs
-                    produk [barang] ["tanggal"] = datetime.date.today().isoformat()
+                                        simpan_data(riwayat, "riwayat.json")
+                                        simpan_data(produk, "data.json")
+                                        break
 
-                    total_harga_beli, total_harga_jual, keuntungan = hitung_transaksi(produk[barang] ["harga_beli"], produk [barang] ["harga_jual"], pcs)
-                    tanggal_terjual = datetime.date.today().isoformat()
-                    print(f"{"-- PENJUALAN BERHASIL --":^60}")
-                    print(f"\n{barang} terjual\t\t: {pcs} pcs\ntotal modal\t\t: Rp.{total_harga_beli:,} /{pcs} pcs\ntotal harga jual\t: Rp.{total_harga_jual:,} /{pcs} pcs\nkeuntungan\t\t: Rp.{keuntungan:,} /{pcs} pcs\ntanggal terjual\t\t: {tanggal_terjual}")
+                                elif konfirmasi == "batal":
+                                    print(f"{'Penjualan dibatalkan':^60}")
+                                    break
+                        
+                        else:
+                            print(f"{barang} tidak ditemukan")
+                            continue
 
-                    
-                         
-                    id_transaksi = buat_id(riwayat)
-                                                 
-                    riwayat.update({id_transaksi:{
-                        "barang": barang,
-                        "jumlah": pcs,
-                        "total_harga_jual": total_harga_jual,
-                        "keuntungan": keuntungan,
-                        "tanggal_terjual": tanggal_terjual
-                      }})
-
-                    simpan_data(riwayat, "riwayat.json")
-                    simpan_data(produk, "data.json")
+                elif lanjut_atau_batal == "batal":
+                    print(f"{'Penjualan dibatalkan':^60}")
                     break
-        
-            else:
-                print(f"{barang} tidak ditemukan")
 
 
 
@@ -321,7 +367,7 @@ def riwayat_penjualan():
 
             print(f"{'RIWAYAT PENJUALAN':^60}")                  
             for id_transaksi, value in riwayat.items():
-                 print(f"\nid transaksi\t\t: {id_transaksi}\nproduk\t\t\t: {value["barang"]}\njumlah\t\t\t: {value["jumlah"]} pcs\ntotal harga\t\t: Rp.{value["total_harga_jual"]:,}\nkeuntungan\t\t: Rp.{value["keuntungan"]:,}\ntanggal terjual\t\t: {value["tanggal_terjual"]}")
+                 print(f"\nid transaksi\t\t: {id_transaksi}\nproduk\t\t\t: {value["barang"]}\njumlah\t\t\t: {value["jumlah"]} pcs\ntotal harga\t\t: Rp.{value["total_harga_jual"]:,}\nTotal keuntungan\t: Rp.{value["keuntungan"]:,}\nKeuntungan/pcs\t\t: Rp.{value["keuntungan_per_pcs"]:,}\ntanggal terjual\t\t: {value["tanggal_terjual"]}")
 
 
 def statistik():
@@ -331,18 +377,23 @@ def statistik():
             total_unit_produk = sum(value["stok"] for value in produk.values())
             total_modal = sum(value["harga_beli"] * value["stok"] for value in produk.values())
             total_harga_jual = sum(value["harga_jual"] * value["stok"] for value in produk.values())
-            keuntungan = sum(value["keuntungan"] for value in riwayat.values())
+            estimasi_keuntungan = total_harga_jual - total_modal
+            laba_bersih = sum(value["keuntungan"] for value in riwayat.values())
             total_penjualan = sum(value["total_harga_jual"] for value in riwayat.values())
+            laba_kotor = total_penjualan - laba_bersih
 
             print(f"{'STATISTIK TOKO':^60}")
             print(f"\njumlah jenis produk\t\t: {jumlah_jenis_produk} jenis")
             print(f"Total unit produk\t\t: {total_unit_produk} unit")
             print(f"Total modal\t\t\t: Rp.{total_modal:,}")
             print(f"Estimasi total penjualan\t: Rp.{total_harga_jual:,}")
+            print(f"Estimasi keuntungan\t\t: Rp.{estimasi_keuntungan:,}")
 
+            print("\n")
             print(f"{'STATISTIK PENJUALAN':^60}")
-            print(f"\ntotal penjualan\t\t\t: Rp.{total_penjualan:,}")
-            print(f"Total keuntungan\t\t: Rp.{keuntungan:,}")
+            print(f"\ntotal pendapatan\t: Rp.{total_penjualan:,}")
+            print(f"Laba kotor\t\t: Rp.{laba_kotor:,}")
+            print(f"Laba bersih\t\t: Rp.{laba_bersih:,}")
 
             # cari produk terlaris
             total_terjual = {} # mulai dengan dictionary kosong, belum ada transaksi yang di rekap
@@ -353,7 +404,7 @@ def statistik():
                 total_terjual[nama_item] = (total_terjual.get(nama_item, 0) + jumlah_item)
             if total_terjual:
                 terlaris = max(total_terjual, key=total_terjual.get)
-                print(f"terlaris\t\t\t: {terlaris}, terjual {total_terjual[terlaris]} pcs")
+                print(f"terlaris\t\t: {terlaris}, terjual {total_terjual[terlaris]} pcs")
             else:
                 print("produk terlaris\t\t\t: belum ada penjualan")
             
