@@ -2,19 +2,37 @@
     "realme 16": {
         "harga_beli": 6000000,
         "harga_jual": 8000000,
-        "stok": 45,
-        "tanggal": "2026-11-18"
+        "stok": 40,
+        "tanggal": "2026-12-05"
     },
     "buku": {
-        "harga_beli": 500000,
-        "harga_jual": 600000,
-        "stok": 35,
-        "tanggal": "2026-11-18"
+        "harga_beli": 400000,
+        "harga_jual": 500000,
+        "stok": 5,
+        "tanggal": "2026-12-30"
     },
     "sepatu": {
         "harga_beli": 5000000,
         "harga_jual": 7000000,
-        "stok": 68,
-        "tanggal": "2026-11-18"
+        "stok": 19,
+        "tanggal": "2026-12-30"
+    },
+    "tas": {
+        "harga_beli": 3000000,
+        "harga_jual": 5000000,
+        "stok": 37,
+        "tanggal": "2026-12-08"
+    },
+    "baju": {
+        "harga_beli": 500000,
+        "harga_jual": 700000,
+        "stok": 50,
+        "tanggal": "2026-12-09"
+    },
+    "laptop": {
+        "harga_beli": 15000000,
+        "harga_jual": 16000000,
+        "stok": 12,
+        "tanggal": "2026-12-30"
     }
 }

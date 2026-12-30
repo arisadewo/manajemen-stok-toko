@@ -1,142 +1,29 @@
 {
-    "LlQYJ": {
-        "barang": "hp",
-        "jumlah": 0,
-        "total_harga_jual": 0,
-        "keuntungan": 0,
-        "tanggal_terjual": "0"
-    },
-    "Gr0dX": {
-        "barang": "celana",
-        "jumlah": 5,
-        "total_harga_jual": 4000000,
-        "keuntungan": 2000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "Nnr1j": {
-        "barang": "celana",
-        "jumlah": 10,
-        "total_harga_jual": 8000000,
-        "keuntungan": 4000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "XWD39": {
-        "barang": "baju",
-        "jumlah": 7,
-        "total_harga_jual": 6300000,
-        "keuntungan": 3500000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "IHcKZ": {
+    "gatdk": {
         "barang": "sepatu",
-        "jumlah": 5,
-        "total_harga_jual": 4000000,
-        "keuntungan": 1500000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "oTJ9z": {
-        "barang": "sepatu",
-        "jumlah": 5,
-        "total_harga_jual": 4000000,
-        "keuntungan": 1500000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "jhAqn": {
-        "barang": "sepatu",
-        "jumlah": 65,
-        "total_harga_jual": 52000000,
-        "keuntungan": 19500000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "9Y49I": {
-        "barang": "laptop",
-        "jumlah": 6,
-        "total_harga_jual": 90000000,
-        "keuntungan": 12000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "BZCim": {
-        "barang": "hp",
-        "jumlah": 66,
-        "total_harga_jual": 594000000,
-        "keuntungan": 132000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "pftbe": {
-        "barang": "laptop",
         "jumlah": 1,
-        "total_harga_jual": 15000000,
-        "keuntungan": 2000000,
-        "tanggal_terjual": "2026-11-13"
+        "total_hpp": 5000000,
+        "total_harga_jual": 7000000,
+        "total_laba_kotor": 2000000,
+        "laba_kotor_per_pcs": 2000000,
+        "tanggal_terjual": "2026-12-30"
     },
-    "o4Xj1": {
-        "barang": "laptop",
-        "jumlah": 60,
-        "total_harga_jual": 900000000,
-        "keuntungan": 120000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "20oI2": {
-        "barang": "laptop",
-        "jumlah": 90,
-        "total_harga_jual": 1350000000,
-        "keuntungan": 180000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "ugTzu": {
-        "barang": "laptop",
-        "jumlah": 13,
-        "total_harga_jual": 195000000,
-        "keuntungan": 26000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "ePcMD": {
-        "barang": "celana",
-        "jumlah": 40,
-        "total_harga_jual": 32000000,
-        "keuntungan": 20000000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "o5Y9G": {
-        "barang": "buku",
-        "jumlah": 5,
-        "total_harga_jual": 400000,
-        "keuntungan": 150000,
-        "tanggal_terjual": "2026-11-13"
-    },
-    "Ac873": {
-        "barang": "buku",
-        "jumlah": 20,
-        "total_harga_jual": 8000000,
-        "keuntungan": 2000000,
-        "tanggal_terjual": "2026-11-17"
-    },
-    "nIqd5": {
-        "barang": "tas",
-        "jumlah": 5,
-        "total_harga_jual": 3500000,
-        "keuntungan": 1000000,
-        "tanggal_terjual": "2026-11-18"
-    },
-    "8WY3W": {
-        "barang": "realme 16",
-        "jumlah": 5,
-        "total_harga_jual": 40000000,
-        "keuntungan": 10000000,
-        "tanggal_terjual": "2026-11-18"
-    },
-    "AZzfZ": {
+    "JvBHx": {
         "barang": "sepatu",
-        "jumlah": 2,
-        "total_harga_jual": 14000000,
-        "keuntungan": 4000000,
-        "tanggal_terjual": "2026-11-18"
-    },
-    "ZOnub": {
-        "barang": "buku",
         "jumlah": 5,
-        "total_harga_jual": 2000000,
-        "keuntungan": 500000,
-        "tanggal_terjual": "2026-11-18"
+        "total_hpp": 25000000,
+        "total_harga_jual": 35000000,
+        "total_laba_kotor": 10000000,
+        "laba_kotor_per_pcs": 2000000,
+        "tanggal_terjual": "2026-12-30"
+    },
+    "n1C6e": {
+        "barang": "laptop",
+        "jumlah": 8,
+        "total_hpp": 120000000,
+        "total_harga_jual": 128000000,
+        "total_laba_kotor": 8000000,
+        "laba_kotor_per_pcs": 1000000,
+        "tanggal_terjual": "2026-12-30"
     }
 }
